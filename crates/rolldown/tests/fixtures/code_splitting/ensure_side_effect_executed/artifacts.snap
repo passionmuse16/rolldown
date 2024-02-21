@@ -1,0 +1,23 @@
+---
+source: crates/rolldown/tests/common/case.rs
+expression: content
+input_file: crates/rolldown/tests/fixtures/code_splitting/ensure_side_effect_executed
+---
+# Assets
+
+## entry2_js.mjs
+
+```js
+import "./entry_js-2.mjs";
+```
+## entry_js-2.mjs
+
+```js
+// entry.js
+globalThis.sideEffectExecuted = true;
+```
+## entry_js.mjs
+
+```js
+import "./entry_js-2.mjs";
+```

@@ -8,7 +8,7 @@ input_file: crates/rolldown/tests/esbuild/default/duplicate_entry_point
 ## entry2_js.mjs
 
 ```js
-
+import "./entry_js-2.mjs";
 ```
 ## entry_js-2.mjs
 
@@ -19,5 +19,5 @@ console.log(123);
 ## entry_js.mjs
 
 ```js
-
+import "./entry_js-2.mjs";
 ```
