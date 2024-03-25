@@ -81,7 +81,6 @@ jobs:
 
       - name: Publish(Dry Run)
         run: |
-          node ./scripts/bump-version.js canary
           pnpm publish -r --tag ${{ needs.plan.outputs.npm-tag }} --dry-run --no-git-checks
         env:
           NPM_TOKEN: ${{ secrets.ROLLDOWN_NPM_TOKEN }}
