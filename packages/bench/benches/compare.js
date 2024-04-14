@@ -1,5 +1,5 @@
 import nodeUtil from 'node:util'
-import { suites } from '../src/suites.js'
+import { expandSuitesWithDerived, suites } from '../src/suites/index.js'
 import * as bencher from '../src/bencher.js'
 import {
   getRolldownSuiteList,
@@ -12,7 +12,7 @@ console.log(
   nodeUtil.inspect(suites, { depth: null, colors: true, showHidden: false }),
 )
 
-for (const suite of suites) {
+for (const suite of expandSuitesWithDerived(suites)) {
   const excludedBundlers = Array.isArray(suite.disableBundler)
     ? suite.disableBundler
     : suite.disableBundler
