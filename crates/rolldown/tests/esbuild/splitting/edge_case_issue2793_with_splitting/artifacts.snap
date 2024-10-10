@@ -3,16 +3,16 @@ source: crates/rolldown_testing/src/integration_test.rs
 ---
 # Assets
 
-## index.js
+## index_js.js
 
 ```js
 
-//#region src/a.js
+//#region a.js
 const A = 42;
 
 //#endregion
-//#region src/b.js
-const B = async () => (await import("./index.js")).A;
+//#region b.js
+const B = async () => (await import("./index_js.js")).A;
 
 //#endregion
 export { A, B };
