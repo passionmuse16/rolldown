@@ -33,11 +33,11 @@ var init_lib = await __esm({ async "lib.js"() {
 
 //#endregion
 //#region main.js
-var init_main = __esm({ "main.js"() {
-	init_lib();
+var init_main = await __esm({ async "main.js"() {
+	await init_lib();
 } });
 
 //#endregion
-init_main();
+await init_main();
 export { foo };
 ```
