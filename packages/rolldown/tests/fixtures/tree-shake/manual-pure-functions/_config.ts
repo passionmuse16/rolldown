@@ -1,4 +1,3 @@
-import type { OutputChunk as RolldownOutputChunk } from 'rolldown'
 import { defineTest } from 'rolldown-tests'
 import { expect } from 'vitest'
 
@@ -10,12 +9,9 @@ export default defineTest({
     external: ['styled-components'],
   },
   afterTest: (output) => {
-    output.output
-      .filter(({ type }) => type === 'chunk')
-      .forEach((chunk) => {
-        let code = (chunk as RolldownOutputChunk).code
+    let code = output.output[0].code
 
-        expect(code).toMatchInlineSnapshot(`
+    expect(code).toMatchInlineSnapshot(`
           "import "styled-components";
 
           //#region main.js
@@ -24,6 +20,5 @@ export default defineTest({
 
           //#endregion"
         `)
-      })
   },
 })
